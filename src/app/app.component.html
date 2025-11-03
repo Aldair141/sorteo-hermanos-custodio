@@ -1,0 +1,59 @@
+<div style="max-width: 1200px; width: 100%; margin-left: auto; margin-right: auto;">
+  <div style="width: 100%; height: 80px; background: #020747; color: #FFFFFF; display: flex; align-items: center; justify-content: center;">
+    <p style="margin: 0; font-size: 1.5rem; font-weight: bold;">Dinámica "Hermano Custodio"</p>
+  </div>
+  <div style="padding: 1rem; display: flex;">
+    <div style="width: 100%; padding: 1rem;">
+      <p>Lista de participantes</p>
+      <div [formGroup]="formParticipantes" class="input-group mb-3">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Ingrese el nombre del participante."
+          aria-label="Ingrese el nombre del participante."
+          autocomplete="off"
+          formControlName="participante"
+          aria-describedby="button-addon2"
+          (keyup.enter)="addParticipante()"
+        >
+
+        <button class="btn btn-outline-secondary" (click)="addParticipante()" type="button" id="button-addon2">Añadir</button>
+      </div>
+
+      <div *ngIf="participantes.length === 0" class="alert alert-warning" role="alert">
+        No hay participantes cargados en la lista
+      </div>
+
+      <ul *ngIf="participantes.length > 0" class="list-group">
+        <li *ngFor="let participante of participantes; let i = index" class="list-group-item" style="display: flex; justify-content: space-between; align-items: center;">
+          <p style="margin: 0;">{{ participante.nombre }} <span *ngIf="participante.elegido">*</span></p>
+          <button type="button" (click)="eliminarParticipante(i)" class="btn btn-outline-danger">Eliminar</button>
+        </li>
+      </ul>
+      <p style="margin-top: 1rem;" *ngIf="participantes.length > 0" >{{ participantes.length }} participante(s).</p>
+    </div>
+    <div style="width: 100%; padding: 1rem;">
+      <div [formGroup]="formGrupos" class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Cantidad de participantes por grupo:</label>
+        <input autocomplete="off" formControlName="grupo" type="email" class="form-control" id="exampleFormControlInput1" placeholder="Ingrese un número">
+      </div>
+      <div style="display: flex; justify-content: start; align-items: center; gap: 10px">
+        <button *ngIf="formGrupos.valid && participantes.length > 2" type="button" class="btn btn-primary" (click)="distribuirGrupos()">Calcular distribución</button>
+        <button *ngIf="distribucion !== null" (click)="elegirParticipante()" type="button" class="btn btn-primary">Elegir participante al azar</button>
+        <button *ngIf="distribucion !== null" (click)="reiniciarConteo()" type="button" class="btn btn-primary">Reinciar Sorteo</button>
+      </div>
+
+      <p *ngIf="mensajeDistribucion !== ''">{{ mensajeDistribucion }}</p>
+
+      <div *ngIf="distribucion" class="area-grupo">
+        <table class="table">
+          <tr class="fila" *ngFor="let fila of distribucion">
+            <td class="celda" *ngFor="let columna of fila">
+              {{ columna }}
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

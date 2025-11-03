@@ -1,0 +1,23 @@
+.celda {
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fila {
+    display: flex;
+    border: 1px solid #FFFFFF;
+}
+
+.table {
+    width: 100%;
+    background-color: #020747;
+    color: #FFFFFF;
+}
+
+.area-grupo {
+    width: 100%;
+    margin: 1rem;
+}
